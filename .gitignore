@@ -1,0 +1,7 @@
+target/
+reports/
+test-output/
+.idea/
+*.iml
+*.class
+*.log
