@@ -22,6 +22,11 @@ public abstract class BasePage {
     /** Grey overlay OrangeHRM puts over a form while it loads or saves. */
     private static final By FORM_LOADER = By.cssSelector(".oxd-form-loader");
 
+    /** Spinner shown over tables and forms while data is loading. */
+    private static final By SPINNER = By.cssSelector(".oxd-loading-spinner");
+    private static final By NO_RECORDS = By.xpath("//span[normalize-space()='No Records Found']");
+    private static final By RECORDS_COUNT = By.xpath("//span[contains(normalize-space(),'Found')]");
+
     protected final WebDriver driver = DriverFactory.get();
     private final WebDriverWait wait =
             new WebDriverWait(driver, Duration.ofSeconds(Config.getInt("timeout.seconds")));
@@ -80,6 +85,16 @@ public abstract class BasePage {
         } catch (TimeoutException e) {
             return false;
         }
+    }
+
+    /** The spinner check matters: OrangeHRM can show "No Records Found" while it is still loading. */
+    public boolean isNoRecordsShown() {
+        return becomesTrue(d -> d.findElements(SPINNER).isEmpty() && d.findElement(NO_RECORDS).isDisplayed());
+    }
+
+    /** True once a table has finished loading, whether it found records or not. */
+    protected boolean areResultsLoaded() {
+        return becomesTrue(d -> d.findElements(SPINNER).isEmpty() && d.findElement(RECORDS_COUNT).isDisplayed());
     }
 
     /** OrangeHRM inputs mostly have no id or name, so they are found through their label. */

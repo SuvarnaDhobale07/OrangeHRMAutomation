@@ -39,8 +39,16 @@ testng.xml -> TestRunner -> feature file -> step definition -> page object -> br
 | TC13 | Employee first and last name are mandatory | Negative | |
 | TC14 | Search with an unknown employee id | Negative | |
 | TC15 | Search a system user | Positive | |
+| TC16 | All 6 Quick Launch buttons are shown | Positive | smoke |
+| TC17 | Each Quick Launch button opens its page (6 data sets) | Positive | |
+| TC18 | Assign Leave mandatory fields | Negative | |
+| TC19 | Apply Leave mandatory fields | Negative | |
+| TC20 | Leave List search for dates without leave | Negative | |
+| TC21 | My Leave shows search form and results | Positive | |
+| TC22 | Timesheets needs an employee name | Negative | |
+| TC23 | My Timesheet shows period and status | Positive | |
 
-15 test cases, 21 executions including data sets. `@public` tests do not log in.
+23 test cases, 34 executions including data sets. `@public` tests do not log in.
 
 ## Run
 
@@ -63,4 +71,5 @@ bundled with IntelliJ IDEA. In IntelliJ, right-click `testng.xml` and choose Run
 
 - The demo site is shared and reset regularly. TC12 creates its own employee with a unique id and deletes
   only that one. If the test stops halfway, that employee stays until the site is reset.
+- TC18 to TC23 never submit leave or a timesheet. TC19 is skipped if the demo user has no leave balance.
 - The username and password in `config.properties` are the public ones printed on the demo login page.

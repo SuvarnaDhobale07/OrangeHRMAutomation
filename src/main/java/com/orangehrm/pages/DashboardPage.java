@@ -13,6 +13,8 @@ public class DashboardPage extends BasePage {
     private final By header = By.cssSelector(".oxd-topbar-header-breadcrumb-module");
     private final By menuSearch = By.cssSelector(".oxd-main-menu-search input");
     private final By menuItems = By.cssSelector(".oxd-main-menu-item");
+    private final By quickLaunchButtons = By.cssSelector(".orangehrm-quick-launch-icon");
+    private final By pageTitle = By.cssSelector(".oxd-table-filter-title, .orangehrm-main-title");
     private final By userDropdown = By.cssSelector(".oxd-userdropdown-tab");
     private final By logout = By.cssSelector("a[href*='/auth/logout']");
 
@@ -41,6 +43,20 @@ public class DashboardPage extends BasePage {
             List<WebElement> items = d.findElements(menuItems);
             return items.size() == 1 && items.get(0).getText().trim().equals(name);
         });
+    }
+
+    public void openQuickLaunch(String name) {
+        click(By.cssSelector(".orangehrm-quick-launch-icon[title='" + name + "']"));
+    }
+
+    public boolean quickLaunchButtonsAre(List<String> names) {
+        return becomesTrue(d -> d.findElements(quickLaunchButtons).stream()
+                .map(button -> button.getAttribute("title")).toList().equals(names));
+    }
+
+    /** Checks both the address and the title of the page that is open. */
+    public boolean isPageOpen(String path, String title) {
+        return urlContains(path) && becomesTrue(d -> d.findElement(pageTitle).getText().trim().equals(title));
     }
 
     public void logout() {

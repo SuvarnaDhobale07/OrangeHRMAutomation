@@ -13,7 +13,6 @@ public class EmployeeListPage extends BasePage {
     private final By rows = By.cssSelector(".oxd-table-card");
     private final By deleteIcon = By.cssSelector(".oxd-table-card button:has(.bi-trash)");
     private final By confirmDelete = By.cssSelector(".oxd-dialog-sheet .oxd-button--label-danger");
-    private final By noRecords = By.xpath("//span[normalize-space()='No Records Found']");
 
     public void open() {
         open("/pim/viewEmployeeList");
@@ -42,9 +41,5 @@ public class EmployeeListPage extends BasePage {
         }
         click(deleteIcon);
         click(confirmDelete);
-    }
-
-    public boolean isNoRecordsShown() {
-        return isShown(noRecords);
     }
 }
