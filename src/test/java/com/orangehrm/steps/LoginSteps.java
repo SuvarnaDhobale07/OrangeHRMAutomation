@@ -1,6 +1,7 @@
 package com.orangehrm.steps;
 
 import com.orangehrm.config.Config;
+import com.orangehrm.driver.SavedLogin;
 import com.orangehrm.pages.DashboardPage;
 import com.orangehrm.pages.LoginPage;
 import com.orangehrm.pages.ResetPasswordPage;
@@ -23,11 +24,30 @@ public class LoginSteps {
         loginPage.open();
     }
 
+    /** Logs in once per test run; later scenarios reuse that login in their own browser. */
     @Given("I am logged in")
     public void loggedIn() {
-        loginPage.open();
-        logInWithValidCredentials();
+        if (!reuseSavedLogin()) {
+            logInOnce();
+        }
         dashboardOpens();
+    }
+
+    /** Synchronized, so parallel scenarios wait for the first login instead of each doing their own. */
+    private void logInOnce() {
+        synchronized (SavedLogin.class) {
+            if (reuseSavedLogin()) {
+                return;
+            }
+            loginPage.open();
+            logInWithValidCredentials();
+            dashboardOpens();
+            SavedLogin.save();
+        }
+    }
+
+    private boolean reuseSavedLogin() {
+        return SavedLogin.restore() && dashboardPage.openIfLoggedIn();
     }
 
     @When("I log in with valid credentials")

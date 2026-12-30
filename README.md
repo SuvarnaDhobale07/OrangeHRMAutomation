@@ -69,6 +69,9 @@ bundled with IntelliJ IDEA. In IntelliJ, right-click `testng.xml` and choose Run
 
 ## Notes
 
+- **One login per run:** the first scenario that needs a login signs in and `SavedLogin` keeps its cookies in memory.
+  Later scenarios put them into their own new browser. An expired login is detected and renewed.
+  TC06, TC07 and TC09 use the real login page, because login and logout are what they test.
 - The demo site is shared and reset regularly. TC12 creates its own employee with a unique id and deletes
   only that one. If the test stops halfway, that employee stays until the site is reset.
 - TC18 to TC23 never submit leave or a timesheet. TC19 is skipped if the demo user has no leave balance.

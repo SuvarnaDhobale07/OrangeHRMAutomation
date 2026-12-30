@@ -22,6 +22,12 @@ public class DashboardPage extends BasePage {
         open(PATH);
     }
 
+    /** Opens the dashboard; OrangeHRM redirects to the login page when the session is not valid. */
+    public boolean openIfLoggedIn() {
+        open();
+        return driver.getCurrentUrl().contains(PATH);
+    }
+
     public boolean isOpen() {
         return urlContains(PATH) && headerIs("Dashboard");
     }
